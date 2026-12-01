@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHAINA OF CAIRO - Luxury Abaya | Pay with Pi</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fff8f0;padding-bottom:85px}
+header{display:flex;align-items:center;justify-content:center;gap:12px;background:#fff8ec;padding:12px;border-bottom:3px solid #d4af37;position:sticky;top:0;z-index:20}
+header img{width:62px;height:62px;border-radius:50%;object-fit:cover;background:#fff;padding:3px;border:3px solid #111;box-shadow:0 0 12px rgba(212,175,55,.6)}
+header h1{margin:0;font-size:22px;letter-spacing:1px}
+header p{margin:2px 0 0;color:#4b0f5e;font-weight:bold;font-size:12px}
+.topbar{display:flex;gap:8px;padding:10px;align-items:center}
+.topbar input{flex:1;padding:11px;border-radius:20px;border:1px solid #ddd;outline:none}
+.topbar button{padding:11px 12px;border:none;border-radius:20px;background:#111;color:#fff;cursor:pointer;font-weight:bold;position:relative}
+.loginBtn{background:#4b0f5e !important}
+.cartBadge{position:absolute;top:-6px;right:-6px;background:red;color:#fff;font-size:11px;border-radius:50%;padding:2px 6px}
+.hero{margin:0 10px 10px;border-radius:14px;overflow:hidden;position:relative;background:#111}
+.hero img{width:100%;height:180px;object-fit:cover;display:block}
+.hero video{width:100%;height:320px;object-fit:cover;display:block}
+.heroText{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;padding:30px 14px 12px;pointer-events:none}
+.heroText b{color:#ffd700;font-size:18px}
+.heroText p{margin:4px 0;font-size:12px}
+.heroText span{background:#d4af37;color:#000;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+.logoCover{position:absolute;right:0;bottom:0;width:36%;height:20%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;border-top-left-radius:16px;box-shadow:-2px -2px 10px rgba(0,0,0,.3);padding:6px}
+.logoCover img{width:52px !important;height:52px !important;border-radius:50% !important;object-fit:cover;border:2px solid #d4af37;margin:0 !important}
+.logoCover b{font-size:11px;color:#111;line-height:1.1;margin-top:3px}
+.logoCover span{font-size:9px;color:#4b0f5e;font-weight:bold}
+.trust{display:flex;gap:8px;padding:0 10px 10px}
+.trust div{flex:1;background:#fff;border-radius:10px;padding:8px;text-align:center;font-size:11px;box-shadow:0 1px 5px rgba(0,0,0,.06)}
+.trust b{display:block;font-size:13px}
+.toggle{display:flex;justify-content:center;gap:8px;padding:0 10px 10px}
+.toggle button{padding:8px 18px;border-radius:20px;border:1px solid #111;background:#fff;cursor:pointer;font-weight:bold}
+.toggle button.active{background:#111;color:#fff}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:0 10px 10px;white-space:nowrap}
+.cats button{white-space:nowrap;padding:8px 14px;border-radius:20px;border:1px solid #d4af37;background:#fff;cursor:pointer}
+.cats button.active{background:#d4af37;color:#fff;font-weight:bold}
+.sectionTitle{padding:10px 12px 4px;font-size:17px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px}
+.kidsBanner{margin:0 10px 10px;background:linear-gradient(90deg,#ff9a9e,#fad0c4);border-radius:12px;padding:14px;text-align:center}
+.kidsBanner b{font-size:16px}
+.kidsBanner p{margin:4px 0;font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 10px 20px}
+.card{border:1px solid #eee;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.card img{width:100%;height:180px;object-fit:cover;background:#eee}
+.card .in{padding:10px}
+.card h3{margin:0 0 4px;font-size:15px}
+.price{font-weight:bold;color:#4b0f5e;font-size:16px}
+.pi{color:#7a3cff;font-size:12px}
+.card button{width:100%;margin-top:8px;padding:10px;border:none;border-radius:10px;background:#111;color:#fff;cursor:pointer;font-weight:bold}
+.card button.gold{background:#d4af37;color:#111;font-weight:bold}
+#cartDrawer{position:fixed;right:0;top:0;bottom:0;width:92%;max-width:380px;background:#fff;box-shadow:-4px 0 20px rgba(0,0,0,.2);z-index:99;padding:16px;overflow-y:auto;display:none}
+.checkout{width:100%;padding:14px;background:#4b0f5e;color:#fff;border:none;border-radius:12px;font-weight:bold;margin-top:12px;cursor:pointer}
+.profileCard,.supportCard{background:#fff;border-radius:14px;padding:16px;margin:10px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.profileCard input,.profileCard select,.profileCard textarea{width:100%;padding:10px;margin:6px 0;border-radius:10px;border:1px solid #ddd}
+.saveBtn{background:#4b0f5e;color:#fff;padding:12px;border:none;border-radius:10px;width:100%;font-weight:bold;cursor:pointer;margin-top:8px}
+.waBtn{display:block;text-align:center;background:#25D366;color:#fff;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:10px}
+.page{display:none}
+.page.active{display:block}
+.bottomNav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:8px 0 10px;z-index:50;border-top:2px solid #d4af37}
+.bottomNav button{background:none;border:none;color:#aaa;cursor:pointer;font-size:11px;text-align:center;line-height:1.2}
+.bottomNav button.active{color:#ffd700;font-weight:bold}
+.bottomNav span{font-size:20px;display:block}
+footer{text-align:center;padding:20px;color:#888;font-size:13px}
+footer a{color:#4b0f5e}
+.deliveryBox{margin:10px;background:#fff;border-radius:12px;padding:12px;font-size:12px;color:#555}
+</style>
+</head>
+<body>
+<header>
+<img src="logo.jpg" onerror="this.src='shaina_1.jpg'" alt="Shaina Logo">
+<div style="text-align:left"><h1>SHAINA OF CAIRO</h1><p>Luxury Abaya • Jalabiya • Perfume | Pay with Pi</p></div>
+</header>
+
+<div id="page-home" class="page active">
+<div class="topbar">
+<input id="search" placeholder="🔍 Search Abaya, Thobe, Kids, Cap, Hijab..." oninput="render()">
+<button onclick="openCart()">🛒 Cart <span class="cartBadge" id="cartCount">0</span></button>
+<button class="loginBtn" id="loginBtn" onclick="loginPi()">👤 Login</button>
+</div>
+<div style="text-align:center;font-size:11px;color:#666;padding:0 10px 2px" id="piDebug">Checking Pi...</div>
+<div style="text-align:center;font-size:11px;color:#000;background:#fff8c5;padding:6px 10px;margin:0 10px 6px;border-radius:8px" id="loginLog">Login Log: Waiting for tap...</div>
+
+<!-- VIDEO BANNER + YOUR LOGO COVERING OLD LOGO -->
+<div class="hero">
+<video id="heroVideo" src="promo.mp4" autoplay muted loop playsinline poster="banner.jpg"></video>
+<img src="banner.jpg" onerror="this.src='shaina_1.jpg'" alt="Banner" style="display:none">
+<div class="logoCover">
+<img src="logo.jpg" onerror="this.src='shaina_1.jpg'" alt="Shaina Logo">
+<b>SHAINA OF CAIRO</b>
+<span>Pay With Pi 💜</span>
+</div>
+<div class="heroText"><b>✨ NEW COLLECTION ✨</b><p>Luxury Abaya, Jalabiya, Kids, Thobe & Perfume — Made for Royalty</p><span>Pay With Pi Only 💜</span></div>
+</div>
+
+<div class="trust">
+<div><b>💜 Pi Only</b>Secure Pi Payment</div>
+<div><b>🚚 Fast Delivery</b>Lagos • Abuja • Cairo</div>
+<div><b>⭐ Premium</b>Top Quality Fabric</div>
+</div>
+
+<div class="toggle">
+<button id="btnRetail" class="active" onclick="setMode('retail')">RETAIL</button>
+<button id="btnWholesale" onclick="setMode('wholesale')">WHOLESALE -10%</button>
+</div>
+<div class="cats" id="cats"></div>
+<div style="text-align:center;padding:0 10px 8px;font-size:12px;color:#666">Pi Only • Pi Login Required • No Other Currency • No WhatsApp Order</div>
+
+<div class="kidsBanner">
+<b>👦👧 KIDS COLLECTION IS HERE!</b>
+<p>Kids Boys Jalabiya + Kids Girls Abaya • Ages 2-12 • 1.5 Pi each • Tap Kids Boys / Kids Girls above</p>
+<button onclick="setCat('Kids Boys')" style="padding:8px 14px;border:none;border-radius:20px;background:#111;color:#fff;font-weight:bold;cursor:pointer;margin:2px">👦 Shop Boys</button>
+<button onclick="setCat('Kids Girls')" style="padding:8px 14px;border:none;border-radius:20px;background:#d4af37;color:#000;font-weight:bold;cursor:pointer;margin:2px">👧 Shop Girls</button>
+</div>
+
+<div id="status" style="text-align:center;font-weight:bold;padding:8px"></div>
+<div class="sectionTitle">🛍️ Shop All Products</div>
+<div class="grid" id="grid"></div>
+
+<div class="deliveryBox">
+<b>🚚 Delivery Info</b><br>
+- Lagos / Ibadan: 1-2 Days • Abuja: 2-3 Days • Cairo: 2-4 Days<br>
+- You pay ONCE with Pi for all items in cart<br>
+- Wholesale -10% OFF automatically applied<br>
+- Kids sizes: Ages 2-12 — Please write child's age in Note at checkout
+</div>
+</div>
+
+<div id="page-message" class="page">
+<div class="profileCard">
+<h2>💬 Message / 🔔 Notifications</h2>
+<p style="color:#666;font-size:13px">Your orders + messages from Shaina</p>
+<div id="notifList" style="margin-top:12px"></div>
+<button class="saveBtn" onclick="showPage('support')">Contact Support →</button>
+</div>
+</div>
+
+<div id="page-profile" class="page">
+<div class="profileCard">
+<h2>👤 My Profile</h2>
+<p style="color:#666;font-size:13px">Fill once — it will auto-fill in Cart. Pi Login required to pay.</p>
+<label>Full Name *</label><input id="profName" placeholder="Full Name">
+<label>WhatsApp Number *</label><input id="profPhone" placeholder="e.g. +234 701 190 0818">
+<label>Delivery Address *</label><textarea id="profAddress" placeholder="House, Street, Area, City"></textarea>
+<label>City</label>
+<select id="profCity"><option>Lagos</option><option>Abuja</option><option>Ibadan</option><option>Cairo</option><option>Other</option></select>
+<button class="saveBtn" onclick="saveProfile()">💾 Save My Profile</button>
+<p id="profSaved" style="text-align:center;color:green;font-weight:bold;margin-top:8px"></p>
+<h3 style="margin-top:16px">🧾 My Orders</h3>
+<div id="myOrders" style="font-size:13px;color:#555">No orders yet</div>
+</div>
+</div>
+
+<div id="page-support" class="page">
+<div class="supportCard">
+<h2>📞 Support Contact</h2>
+<p>Need help? Talk to Shaina directly. All orders are paid with Pi only.</p>
+<img src="logo.jpg" onerror="this.style.display='none'" style="width:80px;height:80px;border-radius:50%;object-fit:cover;display:block;margin:10px auto;border:3px solid #d4af37">
+<a class="waBtn" href="https://wa.me/2347011900818?text=Hello%20Shaina%20of%20Cairo%2C%20I%20need%20help%20with%20my%20order" target="_blank">💬 WhatsApp Nigeria - +234 701 190 0818</a>
+<a class="waBtn" style="background:#111" href="https://wa.me/201146295529?text=Hello%20Shaina%20of%20Cairo%2C%20I%20need%20help%20with%20my%20order" target="_blank">💬 WhatsApp Cairo - +20 114 629 5529</a>
+<a class="waBtn" style="background:#4b0f5e" href="mailto:shainaofcairo@gmail.com">✉️ Email - shainaofcairo@gmail.com</a>
+<p style="margin-top:12px"><b>WhatsApp Nigeria:</b> +234 701 190 0818<br><b>WhatsApp Cairo:</b> +20 114 629 5529<br><b>Email:</b> shainaofcairo@gmail.com<br><b>Hours:</b> 9am - 9pm Daily<br><b>Payments:</b> Pi Only — No Cash, No Other Currency</p>
+</div>
+</div>
+
+<div class="bottomNav">
+<button id="nav-home" class="active" onclick="showPage('home')"><span>🏠</span>Home</button>
+<button id="nav-market" onclick="showPage('market')"><span>🛒</span>Market</button>
+<button id="nav-message" onclick="showPage('message')"><span>💬</span>Message <span id="msgDot"></span></button>
+<button id="nav-profile" onclick="showPage('profile')"><span>👤</span>Profile</button>
+<button id="nav-support" onclick="showPage('support')"><span>📞</span>Support</button>
+</div>
+
+<div id="overlay" onclick="closeCart()" style="position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:98"></div>
+<div id="cartDrawer">
+<button style="float:right" onclick="closeCart()">✖ Close</button>
+<h2>🛒 My Cart</h2>
+<div id="cartItems"></div>
+<div id="cartTotal" style="font-weight:bold;margin-top:12px"></div>
+<h3 style="margin-top:12px">Customer Details</h3>
+<input id="custName" placeholder="Full Name *" style="width:100%;padding:10px;margin:6px 0;border-radius:10px;border:1px solid #ddd">
+<input id="custPhone" placeholder="Phone / WhatsApp *" style="width:100%;padding:10px;margin:6px 0;border-radius:10px;border:1px solid #ddd">
+<input id="custAddress" placeholder="Delivery Address *" style="width:100%;padding:10px;margin:6px 0;border-radius:10px;border:1px solid #ddd">
+<select id="custCity" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ddd"><option>Lagos</option><option>Abuja</option><option>Ibadan</option><option>Cairo</option><option>Other</option></select>
+<textarea id="custNote" placeholder="Note (optional) - For Kids, write child's age here e.g. Boy Age 6" style="width:100%;padding:10px;margin:6px 0;border-radius:10px;border:1px solid #ddd"></textarea>
+<button class="checkout" onclick="checkoutPi()">Pay with Pi 💜</button>
+<p style="font-size:12px;color:#666;text-align:center">Mainnet: Pi Only • Pi Login Required • No Other Currency</p>
+</div>
+
+<footer>
+<img src="logo.jpg" onerror="this.style.display='none'" style="width:50px;height:50px;border-radius:50%;object-fit:cover"><br>
+<a href="/privacy.html">Privacy Policy</a> • <a href="/terms.html">Terms of Service</a><br>
+SHAINA OF CAIRO • Pay with Pi Only<br>Wholesale 10% OFF on All Products<br>© 2026 Shaina of Cairo
+</footer>
+
+<script>
+const BACKEND_URL = "https://YOUR-BACKEND-URL.com";
+function logMsg(m){let el=document.getElementById("loginLog");if(el)el.innerText="Login Log: "+m;let s=document.getElementById("status");if(s)s.innerText=m;}
+let piInitialized=false; let piInitPromise=null; let user=null;
+function updateDebug(){let isPiBrowser=/PiBrowser/i.test(navigator.userAgent);let hasPi=typeof window.Pi!=="undefined";let el=document.getElementById("piDebug");if(el)el.innerText="Browser: "+(isPiBrowser?"Pi Browser ✅":"NOT Pi Browser ❌")+" | Pi SDK: "+(hasPi?"Loaded ✅":"Not Loaded ❌")+" | Pi Init: "+(piInitialized?"OK ✅":"Not yet")+" | Network: Mainnet";}
+
+// *** FIXED INIT - THIS WAS THE BUG ***
+function ensurePiInit(){
+  if(piInitialized) return Promise.resolve(true);
+  if(piInitPromise) return piInitPromise;
+  piInitPromise = new Promise(async (resolve)=>{
+    for(let i=0;i<15;i++){
+      if(typeof window.Pi!=="undefined" && typeof window.Pi.init==="function"){
+        try{
+          window.Pi.init({version:"2.0", sandbox:false});
+          // Wait a bit for Pi to be ready
+          await new Promise(r=>setTimeout(r,500));
+          if(typeof window.Pi.authenticate==="function"){
+            piInitialized=true;
+            updateDebug();
+            resolve(true);
+            return;
+          }
+        }catch(e){ logMsg("Pi.init retry "+(i+1)+": "+e.message); }
+      }
+      await new Promise(r=>setTimeout(r,1000));
+      updateDebug();
+    }
+    resolve(false);
+  });
+  return piInitPromise;
+}
+ensurePiInit();
+
+const products=[
+{id:1,cat:"Abaya",name:"Classic Black Abaya",pi:2,img:"shaina_1.jpg",desc:"Classic Black Abaya - Everyday Luxury"},
+{id:2,cat:"Abaya",name:"Royal Gold Abaya",pi:2,img:"shaina_2.jpg",desc:"Royal Gold - Premium Edition"},
+{id:3,cat:"Abaya",name:"Cairo Embroidered Abaya",pi:2,img:"shaina_3.jpg",desc:"Hand Embroidered Cairo Style"},
+{id:4,cat:"Abaya",name:"Pearl White Abaya",pi:2,img:"shaina_4.jpg",desc:"Pearl White - Eid Special"},
+{id:5,cat:"Abaya",name:"Midnight Blue Abaya",pi:2,img:"shaina_5.jpg",desc:"Midnight Blue - Elegant"},
+{id:6,cat:"Abaya",name:"Rose Pink Abaya",pi:2,img:"shaina_6.jpg",desc:"Rose Pink - Soft & Luxury"},
+{id:7,cat:"Jalabiya",name:"Men Jalabiya White",pi:1.5,img:"shaina_1.jpg",desc:"Men Jalabiya - White Premium"},
+{id:8,cat:"Jalabiya",name:"Men Jalabiya Black",pi:1.5,img:"shaina_2.jpg",desc:"Men Jalabiya - Black Royal"},
+{id:9,cat:"Thobe",name:"White Thobe",pi:1.5,img:"shaina_3.jpg",desc:"White Thobe - Classic"},
+{id:10,cat:"Thobe",name:"Black Thobe",pi:1.5,img:"shaina_4.jpg",desc:"Black Thobe - Classic"},
+{id:11,cat:"Cap",name:"Prayer Cap White",pi:1,img:"shaina_5.jpg",desc:"Prayer Cap - White"},
+{id:12,cat:"Cap",name:"Prayer Cap Black",pi:1,img:"shaina_6.jpg",desc:"Prayer Cap - Black"},
+{id:13,cat:"Hijab",name:"Silk Hijab",pi:1,img:"shaina_1.jpg",desc:"Silk Hijab - Soft"},
+{id:14,cat:"Hijab",name:"Cotton Hijab",pi:1,img:"shaina_2.jpg",desc:"Cotton Hijab - Everyday"},
+{id:15,cat:"Perfume",name:"Oud Perfume Oil 10g",pi:0.5,img:"shaina_3.jpg",desc:"Oud Oil 10g - Long Lasting"},
+{id:16,cat:"Perfume",name:"Musk Perfume Oil 10g",pi:0.5,img:"shaina_4.jpg",desc:"Musk Oil 10g - Sweet"},
+{id:17,cat:"Perfume",name:"Rose Perfume Oil 10g",pi:0.5,img:"shaina_5.jpg",desc:"Rose Oil 10g - Fresh"},
+{id:18,cat:"Perfume",name:"Amber Perfume Oil 10g",pi:0.5,img:"shaina_6.jpg",desc:"Amber Oil 10g - Warm"},
+{id:19,cat:"Kids Boys",name:"Kids Jalabiya Boys - Style 1",pi:1.5,img:"kids_1.jpg",desc:"Kids Jalabiya Boys - Style 1 - Ages 2-12"},
+{id:20,cat:"Kids Boys",name:"Kids Jalabiya Boys - Style 2",pi:1.5,img:"kids_2.jpg",desc:"Kids Jalabiya Boys - Style 2 - Ages 2-12"},
+{id:21,cat:"Kids Boys",name:"Kids Jalabiya Boys - Style 3",pi:1.5,img:"kids_3.jpg",desc:"Kids Jalabiya Boys - Style 3 - Ages 2-12"},
+{id:22,cat:"Kids Boys",name:"Kids Jalabiya Boys - Style 4",pi:1.5,img:"kids_4.jpg",desc:"Kids Jalabiya Boys - Style 4 - Ages 2-12"},
+{id:23,cat:"Kids Boys",name:"Kids Jalabiya Boys - Style 5",pi:1.5,img:"kids_5.jpg",desc:"Kids Jalabiya Boys - Style 5 - Ages 2-12"},
+{id:24,cat:"Kids Boys",name:"Kids Jalabiya Boys - Style 6",pi:1.5,img:"kids_6.jpg",desc:"Kids Jalabiya Boys - Style 6 - Ages 2-12"},
+{id:25,cat:"Kids Boys",name:"Kids Jalabiya Boys - Style 7",pi:1.5,img:"kids_7.jpg",desc:"Kids Jalabiya Boys - Style 7 - Ages 2-12"},
+{id:26,cat:"Kids Boys",name:"Kids Jalabiya Boys - Style 8",pi:1.5,img:"kids_8.jpg",desc:"Kids Jalabiya Boys - Style 8 - Ages 2-12"},
+{id:27,cat:"Kids Girls",name:"Kids Abaya Girls - Style 1",pi:1.5,img:"kids_girls_1.jpg",desc:"Kids Abaya Girls - Style 1 - Ages 2-12"},
+{id:28,cat:"Kids Girls",name:"Kids Abaya Girls - Style 2",pi:1.5,img:"kids_girls_2.jpg",desc:"Kids Abaya Girls - Style 2 - Ages 2-12"},
+{id:29,cat:"Kids Girls",name:"Kids Abaya Girls - Style 3",pi:1.5,img:"kids_girls_3.jpg",desc:"Kids Abaya Girls - Style 3 - Ages 2-12"},
+{id:30,cat:"Kids Girls",name:"Kids Abaya Girls - Style 4",pi:1.5,img:"kids_girls_4.jpg",desc:"Kids Abaya Girls - Style 4 - Ages 2-12"},
+{id:31,cat:"Kids Girls",name:"Kids Abaya Girls - Style 5",pi:1.5,img:"kids_girls_5.jpg",desc:"Kids Abaya Girls - Style 5 - Ages 2-12"},
+{id:32,cat:"Kids Girls",name:"Kids Abaya Girls - Style 6",pi:1.5,img:"kids_girls_6.jpg",desc:"Kids Abaya Girls - Style 6 - Ages 2-12"},
+{id:33,cat:"Kids Girls",name:"Kids Abaya Girls - Style 7",pi:1.5,img:"kids_girls_7.jpg",desc:"Kids Abaya Girls - Style 7 - Ages 2-12"},
+{id:34,cat:"Kids Girls",name:"Kids Abaya Girls - Style 8",pi:1.5,img:"kids_girls_8.jpg",desc:"Kids Abaya Girls - Style 8 - Ages 2-12"},
+];
+let mode='retail'; let curCat='All'; let cart=JSON.parse(localStorage.getItem('shaina_cart')||'[]');
+function piFor(p){return mode==='wholesale'?+(p.pi*0.9).toFixed(2):p.pi;}
+function fmtPi(v){return 'Pi '+ (+v).toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1')+' π';}
+function showPage(page){if(page==='market'){page='home';openCart();}document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));document.querySelectorAll('.bottomNav button').forEach(el=>el.classList.remove('active'));let id='page-'+page;if(page==='home')id='page-home';let el=document.getElementById(id);if(el)el.classList.add('active');let nav=document.getElementById('nav-'+page);if(nav)nav.classList.add('active');if(page==='home')document.getElementById('nav-home').classList.add('active');if(page==='profile')loadProfile();if(page==='message')renderNotifs();window.scrollTo(0,0);}
+function saveProfile(){let data={name:document.getElementById('profName').value.trim(),phone:document.getElementById('profPhone').value.trim(),address:document.getElementById('profAddress').value.trim(),city:document.getElementById('profCity').value};if(!data.name||!data.phone||!data.address)return alert('Please fill Name, WhatsApp and Address');localStorage.setItem('shaina_profile',JSON.stringify(data));document.getElementById('profSaved').innerText='✅ Saved! It will auto-fill in Cart.';fillCartFromProfile();}
+function loadProfile(){let d=JSON.parse(localStorage.getItem('shaina_profile')||'{}');if(d.name)document.getElementById('profName').value=d.name;if(d.phone)document.getElementById('profPhone').value=d.phone;if(d.address)document.getElementById('profAddress').value=d.address;if(d.city)document.getElementById('profCity').value=d.city;let orders=JSON.parse(localStorage.getItem('shaina_orders')||'[]');document.getElementById('myOrders').innerHTML=orders.length?orders.map(o=>`<div style="border-bottom:1px solid #eee;padding:8px 0">${o.date} — ${o.items} — ${o.total} • ${o.status}</div>`).join(''):'No orders yet';}
+function fillCartFromProfile(){let d=JSON.parse(localStorage.getItem('shaina_profile')||'{}');if(d.name)document.getElementById('custName').value=d.name;if(d.phone)document.getElementById('custPhone').value=d.phone;if(d.address)document.getElementById('custAddress').value=d.address;if(d.city)document.getElementById('custCity').value=d.city;}
+function addNotif(text){let n=JSON.parse(localStorage.getItem('shaina_notifs')||'[]');n.unshift({text,date:new Date().toLocaleString()});localStorage.setItem('shaina_notifs',JSON.stringify(n.slice(0,20)));}
+function renderNotifs(){let n=JSON.parse(localStorage.getItem('shaina_notifs')||'[]');if(!n.length)n=[{text:'👋 Welcome to Shaina of Cairo! Your orders will appear here.',date:'Now'}];document.getElementById('notifList').innerHTML=n.map(x=>`<div style="border-bottom:1px solid #eee;padding:10px 0"><b>${x.text}</b><br><small style="color:#888">${x.date}</small></div>`).join('');let dot=document.getElementById('msgDot');if(dot)dot.innerHTML='';}
+function renderCats(){let cats=['All',...new Set(products.map(p=>p.cat))];document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c===curCat?'active':''}" onclick="setCat('${c}')">${c}</button>`).join('');}
+function setCat(c){curCat=c;render();window.scrollTo(0,400);}
+function setMode(m){mode=m;document.getElementById('btnRetail').className=m==='retail'?'active':'';document.getElementById('btnWholesale').className=m==='wholesale'?'active':'';render();}
+function render(){renderCats();let q=(document.getElementById('search').value||'').toLowerCase();let list=products.filter(p=>(curCat==='All'||p.cat===curCat)&&(p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)));document.getElementById('grid').innerHTML=list.map(p=>`<div class="card"><img src="${p.img}" onerror="this.src='shaina_1.jpg'"><div class="in"><h3>${p.name}</h3><div style="font-size:12px;color:#888">${p.cat} • ${p.desc}</div><div class="price">${fmtPi(piFor(p))} ${mode==='wholesale'?'<span style="color:green;font-size:11px">WHOLESALE -10%</span>':''}</div><div class="pi">💜 Pay with Pi Only</div><button onclick="addToCart(${p.id})">🛒 Add to Cart</button><button class="gold" onclick="buyNow(${p.id})">Buy Now With Pi 💜</button></div></div>`).join('')||'<p style="padding:20px">No products found</p>';updateCartUI();}
+function addToCart(id){let f=cart.find(x=>x.id===id);if(f)f.qty++;else cart.push({id,qty:1});saveCart();document.getElementById('status').innerText='✅ Added to cart';}
+function buyNow(id){addToCart(id);openCart();}
+function saveCart(){localStorage.setItem('shaina_cart',JSON.stringify(cart));updateCartUI();}
+function updateCartUI(){let n=cart.reduce((a,c)=>a+c.qty,0);document.getElementById('cartCount').innerText=n;let items=document.getElementById('cartItems');if(!items)return;if(cart.length===0){items.innerHTML='Cart is empty';document.getElementById('cartTotal').innerHTML='';return;}let totalPi=0;items.innerHTML=cart.map(c=>{let p=products.find(x=>x.id===c.id);let pr=piFor(p)*c.qty;totalPi+=pr;return `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee"><span>${p.name} x ${c.qty}<br><small>${fmtPi(piFor(p))} each • ${p.cat}</small></span><span>${fmtPi(pr)}<br><button onclick="removeItem(${c.id})">Remove</button></span></div>`}).join('');document.getElementById('cartTotal').innerHTML=`Total: ${fmtPi(totalPi)}`;}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);saveCart();}
+function openCart(){fillCartFromProfile();updateCartUI();document.getElementById('cartDrawer').style.display='block';document.getElementById('overlay').style.display='block';}
+function closeCart(){document.getElementById('cartDrawer').style.display='none';document.getElementById('overlay').style.display='none';}
+function onIncompletePaymentFound(payment){fetch(BACKEND_URL+'/api/complete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paymentId:payment.identifier,txid:payment.transaction?.txid})});}
+
+async function loginPi(){
+  logMsg("1. Button CLICKED ✅");
+  document.getElementById("loginBtn").innerText="⏳ Connecting...";
+  let isPiBrowser=/PiBrowser/i.test(navigator.userAgent);
+  if(!isPiBrowser){document.getElementById("loginBtn").innerText="👤 Login";alert("You are NOT in Pi Browser. Open Pi App > Pi Browser.");return;}
+  logMsg("2. Waiting for Pi SDK to init... Please wait 3 sec");
+  let ok = await ensurePiInit();
+  if(!ok){logMsg("❌ Pi SDK still not started.");document.getElementById("loginBtn").innerText="👤 Login";alert("Pi is still starting. Close Pi Browser completely, open Pi App first, then reopen Pi Browser and wait 5 seconds.");return;}
+  logMsg("3. Pi Init OK ✅ Opening login popup... Please ALLOW username + payments");
+  try{
+    const auth=await window.Pi.authenticate(['username','payments'],onIncompletePaymentFound);
+    logMsg("✅ LOGIN SUCCESS: "+auth.user.username);
+    user=auth.user;
+    document.getElementById("loginBtn").innerText="✅ "+user.username;
+    alert('Welcome '+auth.user.username+'! You are logged in 💜');
+  }catch(e){
+    logMsg("❌ LOGIN FAILED: "+(e&&e.message?e.message:JSON.stringify(e)));
+    document.getElementById("loginBtn").innerText="👤 Login";
+    alert("Login failed: "+(e&&e.message?e.message:JSON.stringify(e))+"\n\nTip: Close Pi Browser fully, open Pi App, stay logged in, then reopen.");
+  }
+}
+
+async function checkoutPi(){
+if(cart.length===0){alert('Cart is empty!');return;}
+let name=document.getElementById('custName').value.trim();let phone=document.getElementById('custPhone').value.trim();let addr=document.getElementById('custAddress').value.trim();
+if(!name||!phone||!addr){alert('Please fill Your Name, Phone and Delivery Address first!');return;}
+if(!user){await loginPi();if(!user){logMsg("Checkout stopped - Pi Login required.");alert("Pi Login is required to pay.");return;}}
+try{const auth2=await window.Pi.authenticate(['username','payments'],onIncompletePaymentFound);user=auth2.user;}catch(e){alert("Please ALLOW payments permission to pay with Pi.\n\n"+(e.message||e));return;}
+let totalPi=0;let names=[];cart.forEach(c=>{let p=products.find(x=>x.id===c.id);totalPi+=piFor(p)*c.qty;names.push(p.name+' x'+c.qty);});totalPi=+totalPi.toFixed(2);
+document.getElementById('status').innerText='Creating Pi payment...';
+try{await ensurePiInit();await window.Pi.createPayment({amount:totalPi,memo:names.join(', ').slice(0,100),metadata:{items:cart,customer:{name,phone,address:addr,city:document.getElementById('custCity').value,note:document.getElementById('custNote').value},mode}},{
+onReadyForServerApproval:async function(paymentId){await fetch(BACKEND_URL+'/api/approve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paymentId})});},
+onReadyForServerCompletion:async function(paymentId,txid){await fetch(BACKEND_URL+'/api/complete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paymentId,txid})});document.getElementById('status').innerText='✅ Payment SUCCESS for '+names.join(', ')+' • '+fmtPi(totalPi);addNotif('✅ Order confirmed: '+names.join(', ')+' • '+fmtPi(totalPi));addNotif('🚚 Your order is being prepared for delivery to '+addr);let orders=JSON.parse(localStorage.getItem('shaina_orders')||'[]');orders.unshift({date:new Date().toLocaleString(),items:names.join(', '),total:fmtPi(totalPi),status:'Confirmed'});localStorage.setItem('shaina_orders',JSON.stringify(orders));let dot=document.getElementById('msgDot');if(dot)dot.innerHTML='<span style="background:red;color:#fff;font-size:10px;border-radius:50%;padding:2px 5px">1</span>';cart=[];saveCart();closeCart();alert('Payment Successful! Thank you '+name+'! We will contact you on '+phone+' for delivery 💜');},
+onCancel:function(paymentId){document.getElementById('status').innerText='Payment cancelled';alert('Payment cancelled');},
+onError:function(e,paymentId){document.getElementById('status').innerText='Payment error: '+e.message;alert('Payment error: '+e.message);}
+});}catch(e){alert('Payment failed: '+e.message+' - Total was '+totalPi+' Pi');}
+}
+render();
+</script>
+</body>
+</html>
